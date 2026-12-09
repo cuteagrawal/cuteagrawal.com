@@ -4,36 +4,115 @@
 
 ## Professional Experience
 
-### AutoTrader Canada — Analytics Implementation Specialist Intern → Analytics Engineer
+### AutoTrader Canada — Analytics Implementation Specialist (Working Student) → Analytics Engineer
 **April 2024 – Present · Toronto, Ontario**
 
-#### Analytics & Tag Management
-- **Google Tag Manager (GTM)** — Onboarded and maintained web tracking configurations for 600+ clients across TRFFK (AutoTrader's analytics division); authored GTM container changes, triggers, and variable configurations at scale
-- **Google Analytics 4 (GA4)** — Implemented and validated GA4 event schemas for client web properties; debugged measurement discrepancies and ensured data fidelity
-- **OEM Web Tracking (Volvo Canada)** — Implemented Volvo-specific tracking by interpreting a vendor technical specification, translating requirements into codebase changes, and validating data compatibility with Volvo's downstream systems (part of a $2.5M OEM analytics project covering Jaguar and Land Rover)
-- **ASC Data Standards** — Authored and maintained technical documentation aligned to Automotive Standards Council (ASC) data formats for web tagging compliance
+**Role progression.** Joined Trader Corporation in April 2024 as an Analytics Implementation Specialist working student and moved into a full-time IC1 engineering role in February 2025. The November 2026 promotion pitch documents my case for progression to IC2.
 
-#### Software Development & Cross-Team Collaboration
-- **Achilles Codebase** — Fixed bugs and shipped a new tracking feature in a codebase owned by a separate team; wrote a PR, added Jest unit tests, and participated in code review for cross-team changes
-- **Jest** — Wrote unit tests for analytics instrumentation code to validate event payload shape and firing conditions
-- **Agile / Scrum / Jira** — Managed high-volume technical ticket queues and sprint planning within an Agile framework; met deadlines with minimal supervision
+**Team and scope:** Data Enablement (DEN), working across AutoTrader, AutoSync, and the AutoNex / AutoScout24 organization. Product and operational areas include TAdvantage dealership websites, AutoSync eCommerce, TRFFK, Paid Ads, and AdOps.
 
-#### Automation & Infrastructure
-- **Client Onboarding Portal (AWS)** — Architected and deployed a full-stack web portal used by the Advertising team to automate client onboarding; reduced ticket turnaround time by 62.5%
-- **CI/CD Pipeline** — Built automated pipeline for both application code deployment and infrastructure deployment for the onboarding portal
-- **AWS (Hosting & Deployment)** — Managed cloud hosting, secure configuration, and real-time monitoring of the centralized onboarding portal
+I started in analytics implementation and expanded into product measurement, software engineering, and automation. I work between Product, Analytics, and Engineering. Product gets clear success measures, Engineering gets precise event and payload requirements, Analytics gets data it can report on, and QA gets a way to verify the full path from a user action to the reporting destination. On the operational side, I build self-service tools that let AdOps complete routine dealership onboarding work directly.
 
-#### Leadership & Knowledge Transfer
-- **Claude Code Adoption** — Spearheaded the adoption of Claude Code across the team; taught colleagues and cross-functional teams how to use AI-assisted development tools, directly improving coding speed, documentation quality, and onboarding efficiency
-- **Google Build with AI Event** — Represented the team at Google's Build with AI event; acquired and shared knowledge on building secure and scalable AI agents, bringing back insights on agentic frameworks including LangGraph, LangChain, and Google ADK
-- **Technical Documentation** — Authored comprehensive workflow documentation for complex tagging implementations to facilitate seamless team knowledge transfer and adherence to ASC data standards
+#### Google Tag Manager, GA4, and analytics implementation
 
-#### AI Tools & Productivity
-- **Claude Code** — Primary AI coding assistant; used for code generation, debugging, refactoring, and documentation; spearheaded team-wide adoption
-- **GitHub Copilot** — Integrated into development workflow for in-editor code suggestions and boilerplate acceleration
-- **OpenAI ChatGPT & Custom GPTs** — Used for research, ideation, documentation drafting, and building task-specific custom GPTs to automate repetitive knowledge work
-- **Agentic Frameworks** — Gained hands-on knowledge of LangGraph, LangChain, and Google ADK for designing multi-step, tool-calling AI agent pipelines
-- **Community Engagement** — Attended Google's Build with AI event on behalf of the team; actively follows the AI/agent ecosystem to stay current and bring relevant knowledge back to the organization
+- **GTM and GA4 at scale.** Onboarded and maintained GTM and GA4 web tracking for 600+ TRFFK clients. Authored and maintained GTM tags, triggers, and variables across dealership websites and worked with site-specific destination IDs and conversion settings.
+- **Website-to-reporting implementation.** Define the event and its meaning at the application layer, implement or specify the browser `dataLayer.push()`, map the event and parameters through GTM, and verify that GA4 receives the expected event. I can troubleshoot each step independently when a conversion is missing, duplicated, firing in the wrong context, or missing required parameters.
+- **GTM configuration.** Work with custom event triggers, data layer variables, lookup-based configuration, destination IDs, and event parameters. Maintain GA4 event tags and Paid Ads conversion tags, including Google Ads conversion ID and label mapping. Account for where configuration is shared and where it must vary by dealership, page, or action.
+- **GA4 measurement and reporting.** Map product questions to the right event, metric, and breakdown. Distinguish event counts from total users, define rate denominators and ordered funnels, and verify whether a parameter is available for reporting. For example, successful submission count and the number of GA4-identifiable submitters answer different questions. The same person can appear as multiple users across devices or browsers.
+- **Browser and destination QA.** Use GTM Preview and Tag Assistant to see the event sequence, variable values, and which tags fired in a specific container. Use Chrome DevTools, the Network panel, page source, and the live data layer to verify the outgoing request, destination, and payload. Use GA4 DebugView or reporting checks where appropriate. These checks establish different parts of the implementation, from tag execution to request delivery to reporting availability.
+- **Advertising tag setup and conversion tracking.** Configure and troubleshoot GTM tags for OpenAI Ads (ChatGPT Ads), Google Ads, Meta (Facebook Ads), Microsoft Advertising (Bing Ads), and Simpli.fi. Map site actions to the appropriate conversion events, verify that the tags fire and send the expected requests, and check that the events populate in the advertising platforms.
+- **Advertising reporting and conversion troubleshooting.** Build reports in Google Ads and Meta Ads to track customer ad spend and reported conversions. Use those reports to investigate inflated or lower-than-expected conversion counts, then trace discrepancies through GTM, the browser request, and the destination as needed.
+- **Paid Ads validation.** Check dealership homepages, search results pages (SRPs), and vehicle detail pages (VDPs), as well as click-to-call, successful form submissions, and timed VDP conversions. Confirm the Google Ads conversion ID and action-specific label together, and check that the request was triggered by the expected page or interaction.
+- **Automotive Standards Council (ASC) implementation.** Interpret and document ASC event definitions, names, payloads, and page context for automotive websites. Use consistent form and CTA identifiers, preserve dealer context, and coordinate fixes when an implementation diverges from the event contract. This work supports AutoSync's ASC compliance and certification requirements.
+
+#### AutoSync eCommerce — product questions, tracking plans, and validation
+
+I work with Product Managers, software engineers across time zones, analysts, QA, and DEN on new eCommerce features. My role covers defining what needs to be measured, choosing how to capture it, and checking that the resulting data answers the original question.
+
+- **Translate the PRD into a measurement plan.** Review the Product Manager's requirements, proposed UI and UX, and business questions. Work with Product to clarify what each question is trying to answer and why it matters. Examples include how a feature affects lead volume and how many users who begin a new flow complete the next steps. Agree on what counts as a start, completion, or successful outcome and how those rates will be calculated.
+- **Audit existing tracking and define the gaps.** Review what the current implementation captures, what ASC compliance requires, and which business questions existing events and parameters already support. Define and add events or parameters where coverage is missing. Check with Analytics whether the question can be answered in GA4 or needs application records as well.
+- **Write the tracking specification and developer tickets.** Walk through the new UI and document measurement requirements for each interaction or outcome in scope. Specify when and where events fire, the source and allowed values for parameters, and the expected page and dealer context. Create Jira tickets with expected payloads, reproduction steps, and acceptance criteria. Maintain the specification in Confluence and coordinate schema changes in Avo.
+- **Give partner teams a reference they can use independently.** Created a central eCommerce tracking implementation guide for event definitions, requirements, and ad hoc questions. AutoSync Product Analytics credited my documentation with translating complex tracking requirements into actionable detail for a dashboard used in Product decisions. I also helped AutoSync Engineering clarify which GTM containers were in scope across TAdvantage and eCommerce.
+- **Support UAT and implement the GTM and GA4 changes.** Work with developers and QA to compare actual behavior with the plan in staging and after release where applicable. Verify which event fired, what payload arrived, and what needs fixing. Update Google Tag Manager and Google Analytics so the new application events and parameters are captured and available for reporting.
+- **Hand off the reporting details to analysts.** Explain what each new event and parameter represents, when it fires, and how to incorporate it into GA4 reports and dashboards. Check that the reporting setup can answer the question Product started with.
+
+Examples from eCommerce analytics reviews. These describe measurement and validation scope across the features.
+
+| Feature | What I worked through with Product, Analytics, and Engineering |
+| --- | --- |
+| **Car buyer account creation** | Clarified authentication entry, account creation and login outcomes, and how to tell a click or attempted action from a completed account event. |
+| **Save Deal** | Reviewed CTA exposure and interaction, confirmed deal saves, authenticated and unauthenticated paths, and whether there was evidence for downstream CRM delivery. |
+| **My Vehicles / My Deals** | Assessed navigation and vehicle interactions, saved versus recently viewed context, how a vehicle entered the list, and whether later engagement or leads could be attributed to that journey. |
+| **Appointment / Test Drive** | Mapped display and first interaction to `asc_form_engagement` with `load` and `start`, and successful requests to `asc_form_submission`. Defined lead count and unique-submitters measures. Worked through the main drop-off stages and requirements for dealer, device, and language breakdowns. |
+| **Deposit** | Separated CTA and form activity from payment, reservation, and refund outcomes. Identified where a confirmed business outcome would require its own reliable data source or signal. |
+| **Credit Application Intent** | Assessed disclosure and CTA exposure, form engagement and successful intent submission. Reviewed how to identify this journey separately from other financing forms. |
+| **Add-Ons, Accessories, and Protection Plans** | Worked through when an add-on should count as selected, whether preselected items count, what “per deal” includes, and how to measure selections, removals, and deal value. |
+| **Payment Calculator** | Audited lead-gated and non-gated flows on SRP and VDP, including the inline lead-gated calculator. Checked CTA clicks, `asc_form_engagement` with `engage` for interactions and `send` for the submission action, and `asc_form_submission` for confirmed success. Checked the legacy events where required and compared key ASC parameters with the documented contract. Turned staging findings into developer tickets and documented the observed versus expected behavior. |
+
+**GA4 investigation example.** Used a GA4 Exploration to check whether a dealership's form submissions could be attributed to specific vehicles. Of 32 submission events, six captured a VIN or stock number. All seven test-drive submissions lacked both identifiers. The finding helped distinguish form-level reporting from vehicle-level attribution and identify where the instrumentation needed investigation.
+
+#### Tag Sheriff — Slack intake agent for TRFFK and Paid Ads
+
+- **Led early adoption of AWS Bedrock AgentCore.** As part of the KTLO Transformer project, I adapted AutoScout24's new AgentCore golden template for DEN, built a working version of Tag Sheriff, and demoed it to the team within one week. I turned a new platform with few established examples into a shared Slack agent that DEN could maintain and extend. My promotion pitch records DEN as the first team across AutoNex to adopt the template.
+- **Designed adaptive, thread-based intake.** Tag Sheriff collects missing information for GTM, tracking implementation, container access, and Paid Ads Tagging Portal requests. It keeps the thread context, recognizes conflicting or revised details, and asks targeted follow-up questions. For example, it can confirm which container ID is correct after the requester changes it and clarify whether the job is a new onboarding or a migration before it reaches an engineer.
+- **Applied software engineering to an agent workflow.** Worked with Slack message events, thread state, structured agent instructions, evaluation cases, deployment and handoff behavior, and the distinction between model-led conversation and controlled operations. The stack includes a TypeScript Slack service, a Python agent runtime on AWS Bedrock AgentCore, and AWS CDK infrastructure. Evaluated model selection and cost with DEN and moved agentic triage to Claude with the team's approval.
+- **Created a reusable AgentCore implementation guide.** I wrote a Confluence guide explaining how I adapted the golden template, the problems I encountered, and how I resolved them. I recorded a walkthrough and shared both resources so other engineers could get started with a working example. The guide received **78+ views** by the time of my promotion pitch. I also helped a DEN colleague deploy a separate Slack agent and understand its Slack permissions.
+- **Earned recognition at a global company meeting.** DEN's Tag Sheriff implementation was recognized at a global meeting, giving other teams a working example of the AgentCore template in use. Platform Engineering recognized my initiative, and I shared feedback from the live Slack implementation with the Core team that developed the template.
+- **Reported impact.** My project notes estimate at least **two hours of manual follow-up saved per ticket** for the triage work described.
+
+#### Agentic `load.js` deployment — AdOps self-service in Slack
+
+- **Moved a recurring campaign launch dependency into Slack.** AdOps previously waited for a DEN engineer to deploy the TRFFK `load.js` that loads the dealership's GTM container. I worked with DEN to let AdOps inspect a current script, create one when needed, and add or replace a GTM container as part of a guided Slack workflow.
+- **Designed the boundary between conversational intake and deployment.** The deployment workflow resolves the dealership and GTM inputs, checks the existing file, and presents the exact proposed change for human confirmation. The publishing path uses predictable application logic for the file update, S3 upload verification, and CloudFront cache refresh status.
+- **Simplified the operator experience.** Worked on letting the Paid Ads Tagging Request Form start the deployment flow, presenting numbered actions, and using **Confirm** and **Cancel** buttons in place of typed tokens. Improved the language around missing files, successful uploads, the deployed script URL, and cache refresh so AdOps could see what happened and follow up when needed.
+- **Reported impact.** Roughly three routine deployments per week at about 20 minutes each translated to **about one engineering hour per week**, or **about 52 engineering hours per year** at that pace. AdOps could complete routine deployments directly, removing the **one- to two-day wait for DEN** reported in my project notes.
+
+#### AdOps onboarding tools and infrastructure
+
+- **Google Apps Script Paid Ads Tagging Portal.** Built a self-service web application for dealership tracking setup. AdOps can create GTM containers, manage Google Ads links and GA4 audiences, deploy conversion labels, and manage data layer lookup values. The portal guides users through the setup and validates inputs before applying changes. My project notes report **more than four engineering hours saved per ticket**, **about two days less waiting for AdOps**, and a **70% year-over-year decline in TRFFK TAdvantage onboarding tickets**, as reported in the November 2026 promotion pitch. The pitch anticipated a further drop as AdOps adopted self-service `load.js` deployment.
+- **WordPress Admin publishing for Trader websites.** Built a WordPress admin plugin so AdOps could publish routine marketing variables without handing off every change to DEN. The plugin validates the input format and publishes the JavaScript snippet through the admin workflow. My project notes estimate **one to two days less waiting** for changes that previously depended on the engineering queue.
+- **AWS-hosted client onboarding portal.** Architected and deployed a full-stack onboarding portal for Advertising. Built CI/CD for the application and its infrastructure and worked on hosting, configuration, and operational monitoring. My prior career records report a **62.5% reduction in ticket turnaround time** for this work.
+- **Ticket volume illustration.** At an assumed baseline of 12 onboarding tickets per week, a 70% reduction would take volume to 3.6 per week, or from about 624 to 187 over a 52-week year. That is about 437 fewer tickets. At an estimated 5–7 hours of manual work per avoided ticket, the model implies **about 2,184–3,058 hours of manual work avoided per year**.
+- **Handling-time illustration.** I estimate that the previous manual process took about 5–7 hours per ticket. If the reported 62.5% turnaround reduction applied to that same time measure, the implied result would be about 1.9–2.6 hours per ticket, a reduction of about 3.1–4.4 hours. At an illustrative volume of 3.6 tickets per week, that per-ticket reduction would amount to **about 585–819 hours per year**. This scenario requires both the assumed ticket volume and a like-for-like time comparison.
+- **Repository automation.** Worked on CI validation and controlled Apps Script deployment. Evaluated and applied AutoScout24's Harness Composer to the Apps Script portal repository and checked the generated agent guidance, validation rules, and deployment boundary.
+
+#### Azure-to-AWS migration — Trader and TRFFK customer-facing assets
+
+- **Owned migration planning and cutover.** Assessed the risks of moving an Azure-hosted Trader codebase that served hundreds of Trader and TRFFK customers. Coordinated with the teams that depended on its customer-facing files, including Creative Banner, and used their input to plan the migration around live dealership traffic.
+- **Moved the codebase and dealer assets to AWS.** Migrated `load.js` assets used by hundreds of dealerships and served the files through Amazon CloudFront. Carried the work from dependency discovery and risk assessment through deployment and cutover.
+- **Maintained customer availability.** The promotion pitch reports no downtime during the cutover. This work demonstrates cloud migration ownership, CDN delivery, and coordination across teams with live dependencies.
+
+#### Volvo Cars Canada — OEM tagging on TAdvantage
+
+- **Implemented a vendor measurement specification in the Achilles application.** Translated Volvo Cars Canada's requirements into event triggers and payloads across Volvo dealership sites. Worked in PHP and JavaScript, reused shared logic across events, and queued events so they would fire when each event's required data became available.
+- **Delivered across team boundaries.** Coordinated technical review and release timing with the TAdvantage Core team, kept Product and DEN informed, and worked with QA to verify data in staging and after release. Shipped ahead of the original schedule, and Volvo Cars Canada confirmed all required events with no missing data, as recorded in my project notes.
+- **Achilles engineering and validation.** Shipped analytics bug fixes and new tracking in a codebase owned by another team. Worked through pull requests and reviews, and wrote Jest tests for payload shape and event firing conditions.
+- **Customer impact.** The November 2026 promotion pitch credits the tagging work with helping retain Volvo Cars Canada by meeting its analytics requirements across TAdvantage dealership sites. It puts the account's annual revenue at approximately **CAD 400,000**.
+
+#### Jaguar and Land Rover — Paid Ads conversion tracking
+
+- **Planned and implemented the conversion tracking.** Reviewed the Advertising team's measurement plan for Jaguar and Land Rover, translated it into an efficient GTM setup, implemented the container changes, and verified the resulting conversion data in Google Ads.
+- **Supported an intern and received company-wide recognition.** Worked with a co-op student on the implementation to help her learn the tracking workflow. The project received a company-wide shout-out.
+- **Program context.** Earlier career records cite a **$2.5M broader OEM analytics program** covering Jaguar and Land Rover. The currency and what the figure measures are unconfirmed.
+
+#### GA4 access workflow migration — Trader to AutoScout24
+
+- **Migrated the request workflow.** Modified the existing Google Form, migrated the linked Google Sheets and historical request records, and updated the Google Apps Script code that supported request processing and approvals.
+- **Validated and handed over the migration.** Checked that the migrated workflow and historical data were available in the new setup, verified the workflow behavior, and handed it over to DEN.
+
+#### Other analytics and agent engineering contributions
+
+- **TagPilot dealership tag validation.** Defined and worked on a browser-based workflow to identify TAdvantage sites, inspect the core site data layer and the TRFFK configuration event, and match Google Ads conversion IDs and labels to network requests. Covered homepage, SRP, VDP, click-to-call, form success, and timed VDP events. Work included a reviewable validation flow and local dashboard. The Slack agent's public-site inspection was pending platform confirmation in the project records I used for this entry.
+- **GA4 anomaly and investigation agent.** Contributed through code review, deployment guidance, and operational troubleshooting on a teammate's Slack agent. Worked with GA4 historical reporting, the Analytics MCP integration, and AWS CloudWatch logs. Investigated date interpretation, request observability, Slack history processing, and retry behavior. A completed Slack reply and a successful GA4 API request are distinct signals when diagnosing these issues.
+- **End-to-end tracking agent.** Started supporting DEN's effort to apply agentic workflows to analytics implementation. The work involves identifying suitable tracking tasks, validating output against AutoScout24 standards, and using feedback from engineers and analysts to improve handoffs. My November 2026 plan targeted the end of Q1 2027 for the rollout.
+- **Agent-assisted engineering and enablement.** Spearheaded team adoption of Claude Code and use it alongside GitHub Copilot, ChatGPT, and custom GPTs for development, reviews, debugging, and documentation. Represented the team at Google's Build with AI event and shared learnings on agentic workflows, including LangGraph, LangChain, and Google ADK. My professional implementation experience includes AgentCore, Slack integrations, and controlled deployment workflows.
+- **Delivery and technical communication.** Work in Agile/Scrum and Jira, including high-volume support queues, implementation tickets, sprint coordination, and cross-team delivery. Write Confluence guides, review GitHub pull requests, and turn operational feedback into improvements that other teams can test and adopt.
+
+#### Stakeholder feedback and professional development
+
+- **Feedback across functions.** My November 2026 promotion pitch summarized input from eight stakeholders across Platform Engineering, DEN, AutoSync Engineering, AdOps, Product Analytics, and QA. They highlighted my responsiveness and follow-through, clear Jira updates, ability to learn and apply unfamiliar tools such as AgentCore and GitHub Actions, and support for AdOps colleagues adopting the new GTM setup process under tight timelines.
+- **Use feedback to improve the work.** I revised the `load.js` workflow after DEN asked for fewer steps and clearer Slack replies. My development priorities are to validate assumptions and tracking compatibility more consistently, bring initial findings and a recommendation to reviews, share dependencies and release risks earlier, and make the evidence behind technical trade-offs explicit. I am continuing to deepen my advertising-platform and business knowledge through hands-on Google Ads and Meta Ads reporting work.
+- **Growth direction.** I want to become an engineering expert and apply what I learned in Paid Ads to other business areas. My November 2026 plan targeted completing the eCommerce tagging scope by the end of Q2 2027, subject to release schedules and Product decisions. It also called for sharing more implementation walkthroughs, checking AdOps adoption of the deployment workflow, and giving more actionable code-review feedback. A separate stretch goal was to help automate routine security maintenance ticket handling in DEN.
 
 ---
 
@@ -361,12 +440,17 @@ A Chrome extension for real-time fake news detection, built to address the sprea
 - Applied **playwright-stealth** and headless/headed browser fallback, with `xvfb-run` for virtual framebuffer deployment on headless Linux servers
 - Implemented ACID batch DB inserts via **asyncpg** transactions with active/inactive job deduplication (set intersection against existing DB URLs) and a DB-queue scheduler ordering by `lastscrape ASC`
 
-### AutoTrader Canada
-- Onboarded and maintained **GTM + GA4** web tracking for 600+ clients at TRFFK; delivered Volvo Canada OEM tracking by interpreting vendor specs and validating data against Volvo's systems (part of a $2.5M Jaguar/Land Rover analytics program)
-- Architected and deployed a full-stack **AWS-hosted client onboarding portal** with CI/CD pipeline, reducing advertising team ticket turnaround time by **62.5%**
-- Shipped cross-team bug fixes and a new tracking feature in the Achilles codebase, including **Jest unit tests** and code reviews following an Agile/Scrum/Jira workflow
-- Spearheaded **Claude Code adoption** across the team and represented the organization at **Google's Build with AI** event, sharing knowledge on secure and scalable AI agent design using LangGraph, LangChain, and Google ADK
-- Extensively uses AI tools (**Claude Code, GitHub Copilot, ChatGPT, custom GPTs**) to accelerate coding, documentation, and learning
+### AutoTrader Canada / AutoNex / AutoScout24
+- Translate **AutoSync eCommerce** business questions into ASC-aligned tracking plans, GA4 reporting requirements, developer-ready data layer specifications, and QA acceptance criteria across Product, Engineering, Analytics, and DEN. Wrote tracking guidance that helped Product Analytics build an AutoSync dashboard
+- Onboarded and maintained **GTM and GA4** web tracking for 600+ TRFFK clients, with hands-on validation from browser data layer and GTM triggers through destination requests and GA4 reporting
+- Led DEN's early adoption of AutoScout24's **AgentCore golden template** by building a working version of **Tag Sheriff** in one week. DEN's implementation received recognition at a global company meeting, and my reusable Confluence guide received **78+ views**
+- Extended Tag Sheriff with human-confirmed **`load.js` deployment** for AdOps. Project estimates put the impact at about one hour of DEN engineering time per week and one to two days less waiting for routine deployments
+- Built a **Google Apps Script self-service tagging portal** and a **WordPress Admin publishing plugin**. Architected an **AWS-hosted client onboarding portal** and CI/CD pipeline. Prior records report a 62.5% reduction in ticket turnaround time for the AWS portal
+- Led an **Azure-to-AWS and CloudFront migration** of customer-facing code and `load.js` assets serving hundreds of Trader and TRFFK customers. The promotion pitch reports no downtime during cutover
+- Implemented **Volvo Cars Canada OEM tracking** across TAdvantage sites using PHP and JavaScript. Shipped Achilles tracking features and fixes with Jest tests, cross-team code review, and production validation
+- Implemented and verified **Jaguar and Land Rover** conversion tracking in GTM and Google Ads, and supported a co-op student on the work. The project received a company-wide shout-out
+- Migrated the **Trader-to-AutoScout24 GA4 access workflow**, including the Google Form, Sheets, historical records, and Apps Script code. Validated it and handed it over to DEN
+- Contributed to **TagPilot** and the **GA4 anomaly alert agent**, helped colleagues adopt AgentCore and Claude Code, and represented the team at Google's Build with AI event
 
 ### Emkal Inc
 - Upgraded and configured **Unifi LAN/WAN** networking hardware on-site for enterprise clients; provisioned and administered user identities via **Microsoft Azure AD** and Domain Controller
